@@ -107,6 +107,12 @@ export class ChartRenderer implements RendererConfig {
                 if (dataset[0]?.id !== 'data') {
                     configRecord.dataset = [{ id: 'data', source: data }, ...dataset] 
                 }
+
+                // Registers map with echarts if mapGeoJSON provided
+                if (configRecord.mapGeoJSON) {
+                    const {name, data} = configRecord.mapGeoJSON
+                    echarts.registerMap(name, data)
+                }
                 
                 if (isRendered) {
                     // Data update
